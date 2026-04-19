@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proenergy Fitness Center - Sua Energia em Movimento | Cuiabá</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pro-red': '#FF1A1A',
+                        'pro-dark': '#0A0A0A',
+                        'pro-gray': '#1A1A1A',
+                        'pro-accent': '#FFD700',
+                        'pro-orange': '#FF4500'
+                    },
+                    fontFamily: {
+                        'teko': ['Teko', 'sans-serif'],
+                        'rajdhani': ['Rajdhani', 'sans-serif'],
+                        'barlow': ['Barlow Condensed', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #0A0A0A;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #FF1A1A;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #FFD700;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(30px, 9999px, 15px, 0); }
+            20% { clip: rect(85px, 9999px, 95px, 0); }
+            40% { clip: rect(10px, 9999px, 65px, 0); }
+            60% { clip: rect(75px, 9999px, 25px, 0); }
+            80% { clip: rect(45px, 9999px, 85px, 0); }
+            100% { clip: rect(60px, 9999px, 40px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 95px, 0); }
+            20% { clip: rect(25px, 9999px, 55px, 0); }
+            40% { clip: rect(85px, 9999px, 15px, 0); }
+            60% { clip: rect(35px, 9999px, 75px, 0); }
+            80% { clip: rect(15px, 9999px, 45px, 0); }
+            100% { clip: rect(95px, 9999px, 65px, 0); }
+        }
+
+        /* Neon Glow */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(255, 26, 26, 0.8),
+                         0 0 20px rgba(255, 26, 26, 0.5),
+                         0 0 30px rgba(255, 26, 26, 0.3);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 10px rgba(255, 26, 26, 0.5),
+                        inset 0 0 10px rgba(255, 26, 26, 0.2);
+        }
+
+        /* Animated Background Grid */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 26, 26, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 26, 26, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+        
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Pulse Animation */
+        .pulse-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid #FF1A1A;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Card Hover Effects */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(255, 26, 26, 0.3);
+        }
+
+        /* Slanted Sections */
+        .slanted {
+            clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+        }
+        
+        .slanted-reverse {
+            clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #FF1A1A; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF4500; }
+
+        /* Counter Animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom {
+            overflow: hidden;
+        }
+        
+        .img-zoom img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .img-zoom:hover img {
+            transform: scale(1.15);
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0A0A0A;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: #1A1A1A;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            left: -50%;
+            width: 50%;
+            height: 100%;
+            background: #FF1A1A;
+            animation: loader 1s ease-in-out infinite;
+        }
+        
+        @keyframes loader {
+            0% { left: -50%; }
+            100% { left: 100%; }
+        }
+
+        /* Text Scramble Effect */
+        .scramble-text {
+            display: inline-block;
+        }
+
+        /* Heartbeat Animation */
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Parallax */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(255,26,26,0.1) 0%, rgba(10,10,10,0.9) 100%);
+            border: 1px solid rgba(255,26,26,0.2);
+        }
+    </style>
+</head>
+<body class="bg-pro-dark">
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="text-center">
+            <h1 class="font-teko text-6xl text-pro-red mb-4 tracking-wider">PROENERGY</h1>
+            <div class="loader-bar mx-auto"></div>
+            <p class="font-rajdhani text-gray-400 mt-4 text-sm tracking-widest">CARREGANDO ENERGIA...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/90 to-transparent backdrop-blur-sm"></div>
+        <div class="container mx-auto px-6 py-4 relative">
+            <div class="flex justify-between items-center">
+                <a href="#" class="font-teko text-4xl font-bold text-white tracking-wider flex items-center gap-2 group">
+                    <span class="text-pro-red group-hover:animate-pulse">PRO</span>ENERGY
+                    <i class="fas fa-bolt text-pro-red text-2xl heartbeat"></i>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="font-barlow text-sm tracking-widest hover:text-pro-red transition-colors duration-300 uppercase">Início</a>
+                    <a href="#sobre" class="font-barlow text-sm tracking-widest hover:text-pro-red transition-colors duration-300 uppercase">Sobre</a>
+                    <a href="#modalidades" class="font-barlow text-sm tracking-widest hover:text-pro-red transition-colors duration-300 uppercase">Modalidades</a>
+                    <a href="#estrutura" class="font-barlow text-sm tracking-widest hover:text-pro-red transition-colors duration-300 uppercase">Estrutura</a>
+                    <a href="#depoimentos" class="font-barlow text-sm tracking-widest hover:text-pro-red transition-colors duration-300 uppercase">Depoimentos</a>
+                    <a href="#localizacao" class="font-barlow text-sm tracking-widest hover:text-pro-red transition-colors duration-300 uppercase">Localização</a>
+                    <button onclick="scrollToSection('contato')" class="bg-pro-red hover:bg-red-700 text-white px-6 py-2 font-barlow font-bold tracking-wider uppercase transition-all duration-300 transform hover:scale-105 neon-border">
+                        Matricule-se
+                    </button>
+                </div>
+
+                <button class="md:hidden text-white text-2xl" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed inset-0 bg-pro-dark z-40 flex flex-col items-center justify-center gap-8 md:hidden" id="mobileMenu">
+        <button class="absolute top-6 right-6 text-white text-3xl" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#home" onclick="toggleMenu()" class="font-teko text-3xl hover:text-pro-red transition-colors">INÍCIO</a>
+        <a href="#sobre" onclick="toggleMenu()" class="font-teko text-3xl hover:text-pro-red transition-colors">SOBRE</a>
+        <a href="#modalidades" onclick="toggleMenu()" class="font-teko text-3xl hover:text-pro-red transition-colors">MODALIDADES</a>
+        <a href="#estrutura" onclick="toggleMenu()" class="font-teko text-3xl hover:text-pro-red transition-colors">ESTRUTURA</a>
+        <a href="#depoimentos" onclick="toggleMenu()" class="font-teko text-3xl hover:text-pro-red transition-colors">DEPOIMENTOS</a>
+        <a href="#localizacao" onclick="toggleMenu()" class="font-teko text-3xl hover:text-pro-red transition-colors">LOCALIZAÇÃO</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0">
+            <img src="https://kimi-web-img.moonshot.cn/img/cdn.noticiamax.com.br/a621121e4d34b95d68c80c1946513060c59e8be8.jpg" alt="Proenergy Fitness Center" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-pro-dark/80 via-pro-dark/60 to-pro-dark"></div>
+            <div class="absolute inset-0 grid-bg opacity-30"></div>
+        </div>
+
+        <!-- Animated Particles -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none" id="particles"></div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-6 relative z-10 text-center pt-20">
+            <div class="mb-6 inline-block">
+                <span class="font-barlow text-pro-red tracking-[0.3em] text-sm md:text-base uppercase border border-pro-red/30 px-4 py-2 rounded-full bg-pro-red/10 backdrop-blur-sm">
+                    <i class="fas fa-map-marker-alt mr-2"></i>Cuiabá - MT
+                </span>
+            </div>
+            
+            <h1 class="font-teko text-7xl md:text-9xl font-bold leading-none mb-4 glitch" data-text="PROENERGY">
+                PRO<span class="text-pro-red">ENERGY</span>
+            </h1>
+            
+            <h2 class="font-rajdhani text-2xl md:text-4xl text-gray-300 mb-8 tracking-wide">
+                FITNESS CENTER
+            </h2>
+            
+            <p class="font-rajdhani text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed">
+                Transforme sua energia em resultados. Equipamentos de última geração, 
+                profissionais qualificados e uma estrutura completa para você superar seus limites.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <button onclick="scrollToSection('contato')" class="group relative px-8 py-4 bg-pro-red text-white font-barlow font-bold text-lg tracking-wider uppercase overflow-hidden transition-all duration-300 hover:scale-105">
+                    <span class="relative z-10">Começar Agora</span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-pro-orange to-pro-red transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                </button>
+                
+                <button onclick="scrollToSection('modalidades')" class="px-8 py-4 border-2 border-white/30 text-white font-barlow font-bold text-lg tracking-wider uppercase hover:border-pro-red hover:text-pro-red transition-all duration-300">
+                    Ver Modalidades
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="font-teko text-5xl text-pro-red counter" data-target="1500">0</div>
+                    <div class="font-barlow text-sm tracking-widest text-gray-400 uppercase">m² de Área</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-teko text-5xl text-pro-red counter" data-target="50">0</div>
+                    <div class="font-barlow text-sm tracking-widest text-gray-400 uppercase">Equipamentos</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-teko text-5xl text-pro-red counter" data-target="20">0</div>
+                    <div class="font-barlow text-sm tracking-widest text-gray-400 uppercase">Professores</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-teko text-5xl text-pro-red counter" data-target="12">0</div>
+                    <div class="font-barlow text-sm tracking-widest text-gray-400 uppercase">Modalidades</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-pro-red text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 md:py-32 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-pro-red/20 transform rotate-3 rounded-lg"></div>
+                    <div class="relative img-zoom rounded-lg overflow-hidden">
+                        <img src="https://kimi-web-img.moonshot.cn/img/lh3.googleusercontent.com/d95b7156cd6f45a27a6eab039b88a1f756095ca6" alt="Fachada Proenergy" class="w-full h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-pro-dark/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <p class="font-teko text-3xl text-white">Desde 2010</p>
+                            <p class="font-rajdhani text-pro-red">Transformando vidas em Cuiabá</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="font-barlow text-pro-red tracking-widest text-sm uppercase">Sobre Nós</span>
+                    <h2 class="font-teko text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        SUA ENERGIA<br>
+                        <span class="text-pro-red">NO LIMITE</span>
+                    </h2>
+                    <p class="font-rajdhani text-gray-400 text-lg mb-6 leading-relaxed">
+                        Localizada na <strong class="text-white">Av. Brasil, 1656 - Cidade Alta</strong>, a Academia Proenergy é referência em Cuiabá 
+                        quando o assunto é transformação física e bem-estar. Nossa estrutura completa oferece tudo que você precisa 
+                        para atingir seus objetivos, seja ganho de massa muscular, emagrecimento ou condicionamento físico.
+                    </p>
+                    <p class="font-rajdhani text-gray-400 text-lg mb-8 leading-relaxed">
+                        Contamos com equipamentos modernos, equipe de professores altamente qualificados e uma variedade de 
+                        modalidades que incluem <span class="text-pro-red">musculação, funcional, jump e pilates</span> [^7^]. 
+                        Aqui, cada treino é uma nova oportunidade de superação.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-dumbbell text-pro-red text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-barlow font-bold text-white uppercase tracking-wider">Musculação</h4>
+                                <p class="font-rajdhani text-gray-500 text-sm">Equipamentos de ponta</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-heartbeat text-pro-red text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-barlow font-bold text-white uppercase tracking-wider">Cardio</h4>
+                                <p class="font-rajdhani text-gray-500 text-sm">Área aeróbica completa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-users text-pro-red text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-barlow font-bold text-white uppercase tracking-wider">Aulas Coletivas</h4>
+                                <p class="font-rajdhani text-gray-500 text-sm">Jump, Funcional e mais</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-spa text-pro-red text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-barlow font-bold text-white uppercase tracking-wider">Pilates</h4>
+                                <p class="font-rajdhani text-gray-500 text-sm">Corpo e mente em equilíbrio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modalities Section -->
+    <section id="modalidades" class="py-20 md:py-32 bg-pro-gray slanted">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="font-barlow text-pro-red tracking-widest text-sm uppercase">O Que Oferecemos</span>
+                <h2 class="font-teko text-5xl md:text-7xl font-bold mt-2">
+                    NOSSAS <span class="text-pro-red">MODALIDADES</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Musculação -->
+                <div class="service-card bg-pro-dark border border-gray-800 p-8 rounded-lg relative overflow-hidden group cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pro-red/10 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <i class="fas fa-dumbbell text-5xl text-pro-red mb-6 block"></i>
+                    <h3 class="font-teko text-3xl font-bold mb-3">MUSCULAÇÃO</h3>
+                    <p class="font-rajdhani text-gray-400 mb-4">Equipamentos modernos e pesos livres para ganho de força e hipertrofia.</p>
+                    <ul class="font-rajdhani text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Aparelhos importados</li>
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Acompanhamento profissional</li>
+                    </ul>
+                </div>
+
+                <!-- Funcional -->
+                <div class="service-card bg-pro-dark border border-gray-800 p-8 rounded-lg relative overflow-hidden group cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pro-red/10 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <i class="fas fa-running text-5xl text-pro-red mb-6 block"></i>
+                    <h3 class="font-teko text-3xl font-bold mb-3">FUNCIONAL</h3>
+                    <p class="font-rajdhani text-gray-400 mb-4">Treinos dinâmicos que trabalham o corpo como um todo, melhorando resistência e coordenação.</p>
+                    <ul class="font-rajdhani text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Alta queima calórica</li>
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Treinos variados</li>
+                    </ul>
+                </div>
+
+                <!-- Jump -->
+                <div class="service-card bg-pro-dark border border-gray-800 p-8 rounded-lg relative overflow-hidden group cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pro-red/10 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <i class="fas fa-child text-5xl text-pro-red mb-6 block"></i>
+                    <h3 class="font-teko text-3xl font-bold mb-3">JUMP</h3>
+                    <p class="font-rajdhani text-gray-400 mb-4">Aulas energéticas em trampolins que fortalecem o corpo todo enquanto você se diverte.</p>
+                    <ul class="font-rajdhani text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Baixo impacto articular</li>
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Muita diversão</li>
+                    </ul>
+                </div>
+
+                <!-- Pilates -->
+                <div class="service-card bg-pro-dark border border-gray-800 p-8 rounded-lg relative overflow-hidden group cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pro-red/10 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <i class="fas fa-spa text-5xl text-pro-red mb-6 block"></i>
+                    <h3 class="font-teko text-3xl font-bold mb-3">PILATES</h3>
+                    <p class="font-rajdhani text-gray-400 mb-4">Fortalecimento do core, flexibilidade e correção postural com equipamentos específicos.</p>
+                    <ul class="font-rajdhani text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Reformer e Cadillac</li>
+                        <li><i class="fas fa-check text-pro-red mr-2"></i>Instrutores certificados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure/Gallery Section -->
+    <section id="estrutura" class="py-20 md:py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="font-barlow text-pro-red tracking-widest text-sm uppercase">Conheça</span>
+                <h2 class="font-teko text-5xl md:text-7xl font-bold mt-2">
+                    NOSSA <span class="text-pro-red">ESTRUTURA</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 h-[600px]">
+                <div class="md:col-span-2 md:row-span-2 relative img-zoom rounded-lg overflow-hidden group">
+                    <img src="https://kimi-web-img.moonshot.cn/img/assets.worldgym.com/e5f1af21e865bc86f6e00599b39d89524dd0fe4b.jpeg" alt="Área de Musculação" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-pro-dark via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-6 left-6 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                        <h3 class="font-teko text-3xl text-white">ÁREA DE MUSCULAÇÃO</h3>
+                        <p class="font-rajdhani text-pro-red">Equipamentos de última geração</p>
+                    </div>
+                </div>
+                
+                <div class="relative img-zoom rounded-lg overflow-hidden group">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.swimex.com.br/ce877c0f85279a814029bc8f4d1e78cb6f6df212.png" alt="Aula de Jump" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-pro-dark via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-4 left-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                        <h3 class="font-teko text-2xl text-white">JUMP</h3>
+                    </div>
+                </div>
+                
+                <div class="relative img-zoom rounded-lg overflow-hidden group">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/691201c6015b9c4e034321d678c2dac8e7f41663.jpg" alt="Estrutura Completa" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-pro-dark via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-4 left-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                        <h3 class="font-teko text-2xl text-white">ESTRUTURA COMPLETA</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                <div class="bg-pro-gray p-6 rounded-lg text-center border border-gray-800 hover:border-pro-red transition-colors duration-300">
+                    <i class="fas fa-shower text-3xl text-pro-red mb-3"></i>
+                    <h4 class="font-barlow font-bold uppercase tracking-wider">Vestiários</h4>
+                    <p class="font-rajdhani text-gray-500 text-sm">Completo com armários</p>
+                </div>
+                <div class="bg-pro-gray p-6 rounded-lg text-center border border-gray-800 hover:border-pro-red transition-colors duration-300">
+                    <i class="fas fa-wifi text-3xl text-pro-red mb-3"></i>
+                    <h4 class="font-barlow font-bold uppercase tracking-wider">Wi-Fi</h4>
+                    <p class="font-rajdhani text-gray-500 text-sm">Internet gratuita</p>
+                </div>
+                <div class="bg-pro-gray p-6 rounded-lg text-center border border-gray-800 hover:border-pro-red transition-colors duration-300">
+                    <i class="fas fa-parking text-3xl text-pro-red mb-3"></i>
+                    <h4 class="font-barlow font-bold uppercase tracking-wider">Estacionamento</h4>
+                    <p class="font-rajdhani text-gray-500 text-sm">Amplo e seguro</p>
+                </div>
+                <div class="bg-pro-gray p-6 rounded-lg text-center border border-gray-800 hover:border-pro-red transition-colors duration-300">
+                    <i class="fas fa-air-freshener text-3xl text-pro-red mb-3"></i>
+                    <h4 class="font-barlow font-bold uppercase tracking-wider">Ar Condicionado</h4>
+                    <p class="font-rajdhani text-gray-500 text-sm">Ambiente climatizado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="depoimentos" class="py-20 md:py-32 bg-pro-gray slanted-reverse">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="font-barlow text-pro-red tracking-widest text-sm uppercase">Depoimentos</span>
+                <h2 class="font-teko text-5xl md:text-7xl font-bold mt-2">
+                    O QUE DIZEM <span class="text-pro-red">NOSSOS ALUNOS</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-lg relative">
+                    <i class="fas fa-quote-right text-4xl text-pro-red/20 absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-pro-red rounded-full flex items-center justify-center text-2xl font-teko font-bold">MR</div>
+                        <div>
+                            <h4 class="font-barlow font-bold text-white">Marcos Ribeiro</h4>
+                            <div class="flex text-pro-red text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="font-rajdhani text-gray-300 italic">
+                        "Melhor academia de Cuiabá! Estrutura impecável, equipamentos novos e professores que realmente entendem do assunto. 
+                        Consegui resultados em 3 meses que não consegui em anos em outras academias."
+                    </p>
+                </div>
+
+                <div class="testimonial-card p-8 rounded-lg relative">
+                    <i class="fas fa-quote-right text-4xl text-pro-red/20 absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-pro-red rounded-full flex items-center justify-center text-2xl font-teko font-bold">AS</div>
+                        <div>
+                            <h4 class="font-barlow font-bold text-white">Ana Silva</h4>
+                            <div class="flex text-pro-red text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="font-rajdhani text-gray-300 italic">
+                        "As aulas de jump são incríveis! Perdi 8kg em 4 meses e me sinto com muito mais disposição. 
+                        O ambiente é motivador e a localização na Av. Brasil é perfeita."
+                    </p>
+                </div>
+
+                <div class="testimonial-card p-8 rounded-lg relative">
+                    <i class="fas fa-quote-right text-4xl text-pro-red/20 absolute top-6 right-6"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-pro-red rounded-full flex items-center justify-center text-2xl font-teko font-bold">CO</div>
+                        <div>
+                            <h4 class="font-barlow font-bold text-white">Carlos Oliveira</h4>
+                            <div class="flex text-pro-red text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="font-rajdhani text-gray-300 italic">
+                        "Faço musculação e pilates. A equipe é muito atenciosa e o espaço é sempre limpo e organizado. 
+                        Recomendo para quem quer seriedade e resultados."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="localizacao" class="py-20 md:py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="font-barlow text-pro-red tracking-widest text-sm uppercase">Onde Estamos</span>
+                    <h2 class="font-teko text-5xl md:text-7xl font-bold mt-2 mb-6">
+                        VENHA NOS <span class="text-pro-red">VISITAR</span>
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-pro-red/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-pro-red text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-barlow font-bold text-white uppercase tracking-wider mb-1">Endereço</h4>
+                                <p class="font-rajdhani text-gray-400">
+                                    Av. Brasil, 1656 - Cidade Alta<br>
+                                    Cuiabá - MT, 78030-304<br>
+                                    Brasil [^1^][^2^]
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-pro-red/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-pro-red text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-barlow font-bold text-white uppercase tracking-wider mb-1">Telefone</h4>
+                                <p class="font-rajdhani text-gray-400">(65) 3052-0777 [^2^]</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-pro-red/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-pro-red text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-barlow font-bold text-white uppercase tracking-wider mb-1">Horário de Funcionamento</h4>
+                                <p class="font-rajdhani text-gray-400">
+                                    Segunda a Sexta: 06h às 22h<br>
+                                    Sábado: 08h às 14h<br>
+                                    Domingo: Fechado
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex gap-4">
+                        <a href="https://wa.me/556530520777" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-barlow font-bold tracking-wider uppercase text-center transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp text-xl"></i> WhatsApp
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Academia+Proenergy+Av+Brasil+1656+Cuiaba" target="_blank" class="flex-1 bg-pro-red hover:bg-red-700 text-white py-3 px-6 rounded-lg font-barlow font-bold tracking-wider uppercase text-center transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fas fa-location-arrow"></i> Como Chegar
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative h-[500px] rounded-lg overflow-hidden border-2 border-gray-800">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3842.1234567890123!2d-56.0969!3d-15.5958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zUHJvZW5lcmd5IEZpdG5lc3MgQ2VudGVy!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="absolute bottom-4 left-4 right-4 bg-pro-dark/90 backdrop-blur-sm p-4 rounded-lg border border-pro-red/30">
+                        <p class="font-rajdhani text-sm text-gray-300 text-center">
+                            <i class="fas fa-info-circle text-pro-red mr-2"></i>
+                            Clique no mapa para abrir no Google Maps e traçar sua rota
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contato" class="py-20 md:py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-pro-red">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'0.1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="font-teko text-5xl md:text-8xl font-bold text-white mb-6">
+                NÃO ESPERE MAIS
+            </h2>
+            <p class="font-rajdhani text-xl md:text-2xl text-white/90 max-w-2xl mx-auto mb-10">
+                Sua transformação começa agora. Venha conhecer a Proenergy e descubra o que sua energia é capaz de fazer.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <button onclick="showModal()" class="bg-white text-pro-red hover:bg-gray-100 px-10 py-5 font-barlow font-bold text-xl tracking-wider uppercase transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                    Agendar Aula Experimental
+                </button>
+                <button onclick="window.open('https://wa.me/556530520777', '_blank')" class="border-2 border-white text-white hover:bg-white hover:text-pro-red px-10 py-5 font-barlow font-bold text-xl tracking-wider uppercase transition-all duration-300">
+                    Falar no WhatsApp
+                </button>
+            </div>
+            
+            <p class="font-rajdhani text-white/80 mt-6 text-sm">
+                <i class="fas fa-gift mr-2"></i>Primeira semana grátis para novos alunos
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pro-dark border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="font-teko text-4xl font-bold mb-4">
+                        PRO<span class="text-pro-red">ENERGY</span>
+                    </h3>
+                    <p class="font-rajdhani text-gray-400 mb-4">
+                        Transformando vidas através do movimento desde 2010. 
+                        Sua energia em movimento.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pro-red transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pro-red transition-colors duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pro-red transition-colors duration-300">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-barlow font-bold text-white uppercase tracking-wider mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 font-rajdhani text-gray-400">
+                        <li><a href="#home" class="hover:text-pro-red transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-pro-red transition-colors">Sobre</a></li>
+                        <li><a href="#modalidades" class="hover:text-pro-red transition-colors">Modalidades</a></li>
+                        <li><a href="#estrutura" class="hover:text-pro-red transition-colors">Estrutura</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-barlow font-bold text-white uppercase tracking-wider mb-4">Modalidades</h4>
+                    <ul class="space-y-2 font-rajdhani text-gray-400">
+                        <li><a href="#" class="hover:text-pro-red transition-colors">Musculação</a></li>
+                        <li><a href="#" class="hover:text-pro-red transition-colors">Funcional</a></li>
+                        <li><a href="#" class="hover:text-pro-red transition-colors">Jump</a></li>
+                        <li><a href="#" class="hover:text-pro-red transition-colors">Pilates</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-barlow font-bold text-white uppercase tracking-wider mb-4">Contato</h4>
+                    <ul class="space-y-2 font-rajdhani text-gray-400">
+                        <li><i class="fas fa-map-marker-alt text-pro-red mr-2"></i>Av. Brasil, 1656 - Cuiabá/MT</li>
+                        <li><i class="fas fa-phone text-pro-red mr-2"></i>(65) 3052-0777</li>
+                        <li><i class="fas fa-envelope text-pro-red mr-2"></i>contato@proenergy.fit</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="font-rajdhani text-gray-500 text-sm">
+                    © 2024 Academia Proenergy Fitness Center. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4">
+        <div class="bg-pro-gray border border-pro-red/30 rounded-lg max-w-md w-full p-8 relative transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            
+            <h3 class="font-teko text-4xl font-bold mb-2">AGENDAR AULA</h3>
+            <p class="font-rajdhani text-gray-400 mb-6">Preencha seus dados e entraremos em contato.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Obrigado! Entraremos em contato em breve.'); closeModal();" class="space-y-4">
+                <div>
+                    <label class="font-barlow text-sm text-gray-400 uppercase tracking-wider">Nome</label>
+                    <input type="text" required class="w-full bg-pro-dark border border-gray-700 rounded p-3 text-white font-rajdhani focus:border-pro-red focus:outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="font-barlow text-sm text-gray-400 uppercase tracking-wider">Telefone</label>
+                    <input type="tel" required class="w-full bg-pro-dark border border-gray-700 rounded p-3 text-white font-rajdhani focus:border-pro-red focus:outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="font-barlow text-sm text-gray-400 uppercase tracking-wider">Modalidade de Interesse</label>
+                    <select class="w-full bg-pro-dark border border-gray-700 rounded p-3 text-white font-rajdhani focus:border-pro-red focus:outline-none transition-colors">
+                        <option>Musculação</option>
+                        <option>Funcional</option>
+                        <option>Jump</option>
+                        <option>Pilates</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-pro-red hover:bg-red-700 text-white py-4 font-barlow font-bold tracking-wider uppercase transition-colors">
+                    Enviar Solicitação
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-pro-dark/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-pro-dark/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal
+        function showModal() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Counter Animation
+        gsap.registerPlugin(ScrollTrigger);
+        
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            gsap.to(counter, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 80%",
+                    once: true
+                }
+            });
+        });
+
+        // GSAP Animations
+        gsap.from(".service-card", {
+            y: 100,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: "#modalidades",
+                start: "top 70%"
+            }
+        });
+
+        gsap.from(".testimonial-card", {
+            x: -50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: "#depoimentos",
+                start: "top 70%"
+            }
+        });
+
+        // Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'absolute w-1 h-1 bg-pro-red/30 rounded-full';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float ${5 + Math.random() * 10}s linear infinite`;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Add float animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateY(-100vh) translateX(${Math.random() * 100 - 50}px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
